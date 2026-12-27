@@ -1,0 +1,120 @@
+================================================================================
+TensorScope (Sprint 07) — Automated Local Verification Log
+Timestamp (UTC): 2026-12-27T04:42:03Z
+Node.js Version: v25.0.0
+================================================================================
+
+=== 1. BUILD ZERO-CDN DOCS BUNDLE ===
+
+> tensorscope@1.0.0 build:docs
+> node scripts/build_docs_bundle.mjs
+
+Built /Users/anitya/Documents/Hermes/midas-live-pipeline/hackathons/hackquest_sprint_07/docs/tensorscope-bundle.js (185.3 KB, zero external deps)
+
+=== 2. AUTOMATED TEST SUITE (UNIT + CLI + BUNDLE VM + LIVE FINNEY/TESTNET RPC) ===
+
+> tensorscope@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ Commit-Reveal + Liquid Alpha provably reduces Weight-Copying free-rider capture ratio (7.718959ms)
+✔ simulateCartelSweep confirms exact kappa phase transition at 50% and 35% (2.094083ms)
+✔ simulateSybilFlood confirms minority leaky validator is 100% clipped by Yuma consensus (0.584833ms)
+✔ simulateBondSticking shows faster decay with lower bondsMovingAverage and Liquid Alpha (1.108583ms)
+✔ auditDtaoPoolLiquidity classifies thin vs deep pools accurately (0.358833ms)
+✔ runFullSubnetAudit scores Hardened SN44 strictly higher than Naive and Weak-Kappa presets (11.269542ms)
+✔ CLI inspect --offline --json returns decoded Finney snapshot cleanly (98.466208ms)
+✔ CLI audit --preset all --json runs all 4 presets cleanly (102.188417ms)
+✔ CLI dtao --offline --netuid 44 --amount 500 --json computes AMM slippage (90.545666ms)
+✔ CLI validate-weights --json returns PASS and Blake2b-256 commit hash (90.330583ms)
+✔ Zero-CDN browser bundle docs/tensorscope-bundle.js executes cleanly in isolated VM and contains zero external CDNs (12.220167ms)
+✔ Live read-only Subtensor RPC probe decodes Finney Mainnet & Testnet bit-for-bit (0 remaining bytes) (12867.568042ms)
+✔ blake2b-512 matches RFC 7693 official empty-string and 'abc' test vectors (2.708042ms)
+✔ encodeSS58 matches canonical Substrate Alice and zero-key prefix 42 addresses (0.705125ms)
+✔ ScaleReader decodes all 4 Compact<uN> modes accurately (0.368167ms)
+✔ ScaleReader decodes I96F32 signed fixed-point values accurately (0.082583ms)
+✔ Verified Finney snapshot contains 145 decoded subnets with 0 remaining bytes and valid SS58 keys (1.2545ms)
+✔ hexToBytes / base58Encode reject malformed lengths cleanly (0.528917ms)
+✔ validateSetWeights passes clean weight vector and computes deterministic Blake2b commit hash (2.583334ms)
+✔ validateSetWeights catches duplicate UIDs, negative weights, NaN, and SettingWeightsTooFew (0.467417ms)
+✔ validateSetWeights warns on maxWeightLimit clipping and U16 dust rounding to zero (0.269083ms)
+✔ normalizeVector handles normal, negative, and all-zero inputs safely (1.063333ms)
+✔ quantizeRowU16 reproduces Subtensor max-scaled u16 quantization (0.731875ms)
+✔ weightedConsensusClip clips minority outliers at kappa=0.50 (0.33375ms)
+✔ runYumaEpoch preserves conservation of incentives, dividends, and 18/41/41 dTAO emissions (0.45475ms)
+✔ runYumaEpoch zeroes out cabal miner and rogue validator dividends when rogue stake < kappa (0.161209ms)
+✔ computeLiquidAlpha rewards consensus-aligned weights with faster alpha adaptation (0.0765ms)
+✔ simulateDtaoSwap strictly preserves constant product k = taoIn * alphaIn (0.158584ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13326.249791
+
+=== 3. CLI SMOKE CHECKS ===
+[TensorScope] Bittensor (finney) | source=verified_finney_snapshot | block=#9811816 | spec=node-subtensor@602
+[SCALE Decode] 145/145 subnets decoded | 62336 bytes consumed, 0 remaining
+
+NETUID  NAME                TEMPO      TAO POOL   SPOT (TAO)      MOVING  OWNER HOTKEY (SS58)   
+------------------------------------------------------------------------------------------------
+     0  root                  100    5805142.98     5.282736    0.000000  5C4hrfjw9D...yUpnhM   
+     1  Apex                   99      19767.09     0.004906    0.004919  5HCFWvRqzS...1wgDHh   
+     2  DaniLabs              360       7525.03     0.002919    0.002928  5CwL7enV3r...EUsjqb   
+     3  Teutonic              360      68386.60     0.023567    0.023318  5E6yHkmZmS...MUpnqG   
+     4  Targon                360     128661.23     0.045799    0.045699  5ERJLYPFSq...ANrsJ8   
+     5  Hone                  360      32279.41     0.011415    0.011598  5GZ2KuT2Tt...t3y7iq   
+
+[TensorScope] Bittensor (finney) | source=live_rpc | block=#9811840 | spec=node-subtensor@602
+[SCALE Decode] 145/145 subnets decoded | 62311 bytes consumed, 0 remaining
+
+NETUID  NAME                TEMPO      TAO POOL   SPOT (TAO)      MOVING  OWNER HOTKEY (SS58)   
+------------------------------------------------------------------------------------------------
+   114  bitts.io              360      10858.80     0.017347    0.017285  5H1nRfbCbD...KpUKju   
+
+
+=== AUDIT: Naive Subnet (No Commit-Reveal, No Liquid Alpha) (SN99) ===
+Security Score: 32/100 (Grade F)
+  1. Weight-Copying Capture Ratio: 100.6% [CRITICAL] (Hardened baseline: 59.7%)
+  2. Cartel Break-Even Stake:      51% vs kappa=50% [LOW]
+  3. Sybil Flood Minority Drain:   0% (clipped=true)
+  4. Stale Bond Residual (Ep 15):  6.9767% [MEDIUM]
+  5. dTAO 500 TAO Shock Impact:    +44% price impact / 20% slippage [HIGH]
+  Remediation:
+    - [CRITICAL] commit_reveal_weights_enabled: false -> true (Reduces weight-copying capture ratio from 100.6% to 59.7%.)
+    - [HIGH] liquid_alpha_enabled: false -> true (Accelerates bond adaptation for aligned validators and penalizes stale/lagging copiers.)
+    - [MEDIUM] bonds_moving_average: 0.94 -> 0.85 (Shortens stale-validator bond half-life after miner rankings shift.)
+    - [MEDIUM] dtao_pool_depth: 2500 TAO -> >= 10,000 TAO liquidity (Thin dTAO pool suffers >20% price impact on a 500 TAO stake shock.)
+
+
+=== AUDIT: Hardened Subnet (Commit-Reveal + Liquid Alpha + Deep Pool) (SN44) ===
+Security Score: 100/100 (Grade A)
+  1. Weight-Copying Capture Ratio: 59.7% [LOW] (Hardened baseline: 59.7%)
+  2. Cartel Break-Even Stake:      51% vs kappa=50% [LOW]
+  3. Sybil Flood Minority Drain:   0% (clipped=true)
+  4. Stale Bond Residual (Ep 15):  4.1783% [MEDIUM]
+  5. dTAO 500 TAO Shock Impact:    +1.788% price impact / 0.89% slippage [LOW]
+  Remediation: None required (all 5 checks hardened).
+
+[dTAO AMM] SN44 Autonomy (STAKE 500)
+  Pool Before:    56177.80 TAO / 2264406.76 Alpha (spot=0.024809 TAO)
+  Alpha Received: 19976.1354 Alpha (eff=0.025030 TAO)
+  Price Impact:   1.7880% | Slippage: 0.8900%
+
+[set_weights Linter] SN114 | Status: PASS
+  Warnings: 1 positive weight(s) rounded down to 0 during U16 quantization (dust weights lost).
+  U16 Payload: [65535, 43690, 21845, 14562, 0]
+  Max Quantization Drift: 0.000001
+  Blake2b-256 Commit Hash: 0x71dec200b7a0d5949edf991a8d1ae0cb5859065fd992388cc0d52ff56eb267e6
+
+=== 4. ZERO-EXTERNAL-CDN CHECK (docs/) ===
+PASS: 0 external CDN references in docs/.
+
+=== 5. HARDCODED SECRET SCAN ===
+PASS: 0 hardcoded secrets/keys/tokens detected across repository.
+
+=== 6. PACKAGE DEPENDENCY CHECK ===
+Runtime dependencies: 0 []
+
+VERIFICATION STATUS: ALL CHECKS PASSED (100%)

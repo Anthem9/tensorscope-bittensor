@@ -1,0 +1,194 @@
+{
+  "sprint_id": "hackquest_sprint_07",
+  "verified_at_utc": "2026-12-27T04:35:00Z",
+  "selected_target": "2026_bittensor_global_hackathon_track_2_dev_tools",
+  "selected_hackathon_name": "2026 Bittensor Global Hackathon",
+  "selected_track_name": "Developer Tools & Infrastructure",
+  "selected_project_name": "TensorScope — Zero-Dependency Bittensor Yuma Consensus v2 Debugger, Adversarial Weight-Matrix Stress Tester & Live Subtensor SCALE Inspector",
+  "decision_rationale": "Highest immediately-submittable expected value on HackQuest at strictly $0.00 spend with 100% live-verified global/China/online/solo eligibility and zero non-duplicate conflicts. Arbitrum Open House Sao Paulo ($100,000 USDG) was screened first and disqualified for immediate Sprint 07 submission due to three verified blockers: (1) its submission window does not open until 2027-02-08T03:01:00Z (43 days after 2026-12-27), (2) its Terms & Conditions PDF on openhouse.arbitrum.io is gated by a Vercel anti-bot challenge (HTTP 429 x-vercel-mitigated: challenge) preventing read-only verification of regional/milestone/Founder-House attendance clauses, and (3) it mandates live onchain smart contract deployment on Arbitrum/Robinhood Chain plus milestone-tied USDG grants and São Paulo Founder House progression. BNB Privacy Hackathon ($65,000) was excluded because our account already submitted VeilBNB (Nym Track) in Sprint 06 and HackQuest enforces one project per participant per hackathon. 2026 Bittensor Global Hackathon ($17,000 USD across 27 cash slots, 100% online, UTC+8 native schedule, /zh-cn HTTP 200, verbatim worldwide 18+ eligibility, on-chain USDC payout within 30 days) is OPEN RIGHT NOW until 2027-01-19T15:59:00Z (23:59 UTC+8). Track 2 (Developer Tools & Infrastructure, $3,000 USD across 7 prize slots: 1st $1,500, 2nd $1,000, 5x $100 Community Prizes) requires NO Testnet NetUID deployment (explicitly 'Only Track 1'), NO paid third-party subnet API keys, and lets us deliver real zero-dependency Subtensor specVersion 602 SCALE decoding verified live against Finney Mainnet (block 9,811,800, 145/145 dTAO subnets decoded with 0 remaining bytes) and Bittensor Testnet (block 8,750,152) at $0.00 spend.",
+  "primary_target": {
+    "hackathon_id": "1ca13dd3-92b5-424a-ac58-77d2a4083b11",
+    "name": "2026 Bittensor Global Hackathon",
+    "alias": "2026-Bittensor-Global-Hackathon",
+    "platform": "HackQuest",
+    "url": "https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon",
+    "zh_cn_url": "https://www.hackquest.io/zh-cn/hackathons/2026-Bittensor-Global-Hackathon",
+    "status": "OPEN",
+    "mode": "ONLINE",
+    "submission_open_utc": "2026-11-26T16:00:00.000Z",
+    "submission_close_utc": "2027-01-19T15:59:00.000Z",
+    "submission_close_utc8": "2027-01-19 23:59 UTC+8",
+    "judging_end_utc": "2027-01-23T15:59:00.000Z",
+    "days_remaining_at_check": 23,
+    "participants_at_check": 870,
+    "submitted_projects_at_check": 263,
+    "total_prize_pool_usd": 17000,
+    "payout_method": "On-chain USDC transfer within 30 days of winner announcement (subject to standard KYC/sanctions verification)",
+    "selected_track": {
+      "id": 2715,
+      "name": "Developer Tools & Infrastructure",
+      "prize_pool_usd": 3000,
+      "prize_slots": 7,
+      "prize_breakdown": [
+        { "rank": "1st Place", "amount_usd": 1500 },
+        { "rank": "2nd Place", "amount_usd": 1000 },
+        { "rank": "Community Prizes (5 winners, platform voting)", "amount_usd": 100, "count": 5 }
+      ],
+      "testnet_netuid_required": false,
+      "judging_rubric_100pt": {
+        "problem_relevance_and_significance_pct": 10,
+        "practical_utility_and_impact_pct": 25,
+        "technical_execution_and_reliability_pct": 25,
+        "originality_and_differentiation_pct": 10,
+        "developer_experience_and_ease_of_adoption_pct": 15,
+        "interoperability_and_extensibility_pct": 15
+      },
+      "official_prompt_categories": [
+        "Subnet SDKs and kits",
+        "Testing frameworks: Simulate network conditions locally to stress-test miners, validators, and edge cases",
+        "Monitoring and analytics: Provide real-time visibility into subnet health, emissions, rankings, and consensus anomalies",
+        "Testnet explorers and debugging: Simplify troubleshooting for transactions, network calls, and weight updates",
+        "Deployment automation",
+        "Docs and AI assistants",
+        "Performance evaluation: Benchmark latency, accuracy, throughput, and cost across miners and subnets"
+      ]
+    },
+    "all_tracks": [
+      {
+        "id": 2714,
+        "name": "Build a Subnet",
+        "prize_pool_usd": 11000,
+        "prize_slots": 13,
+        "breakdown": "1st $7,000 + 2nd $2,000 + 3rd $1,000 + 10x $100 Community + Bitstarter Fast Track",
+        "requires_live_testnet_netuid": true,
+        "selected": false
+      },
+      {
+        "id": 2715,
+        "name": "Developer Tools & Infrastructure",
+        "prize_pool_usd": 3000,
+        "prize_slots": 7,
+        "breakdown": "1st $1,500 + 2nd $1,000 + 5x $100 Community",
+        "requires_live_testnet_netuid": false,
+        "selected": true
+      },
+      {
+        "id": 2716,
+        "name": "Build with Bittensor Subnets",
+        "prize_pool_usd": 3000,
+        "prize_slots": 7,
+        "breakdown": "1st $1,500 + 2nd $1,000 + 5x $100 Community (max 110pts with 5+ distinct subnet integrations)",
+        "requires_live_testnet_netuid": false,
+        "selected": false
+      }
+    ],
+    "verified_judges": [
+      "Paul Bernheim — Partner, Bitstarter",
+      "Avraham P — Ecosystem Lead, General Tensor",
+      "Lindsay Stone — Director Of Program Management, Yuma Group",
+      "Oli — Co-Founder & CEO, Bitts (Subnet 114)",
+      "Max — Co-Founder, Score (Subnet 44)",
+      "Cameron — Core Contributor, Openroboto (Subnet 80)"
+    ],
+    "eligibility_proof": {
+      "global_open": true,
+      "china_eligible": true,
+      "online_only_no_in_person": true,
+      "solo_developer_eligible": true,
+      "team_size": "1-5 members",
+      "verbatim_eligibility_clause": "Eligibility: Open worldwide to builders aged 18+, subject to local laws and sanctions. Organizers, judges, and host staff are not eligible for prizes. Team Size: 1-5 members per team. Each participant may join only one team and submit one project. Rosters lock at the submission deadline Jan 19, 2027, 11:59PM (UTC+8).",
+      "timezone_proof": "All schedules and deadlines are in UTC+8.",
+      "zh_cn_portal_http_status": 200,
+      "mandatory_spend_usd": 0
+    },
+    "submission_form_fields_verified": [
+      "Project Name",
+      "E-mail Address",
+      "GitHub Repository Link",
+      "Selected Track (Developer Tools & Infrastructure)",
+      "Project Description",
+      "Project URL (Live Interactive Workbench / GitHub Pages)",
+      "Wallet Address (for USDC payout)",
+      "Testnet NetUID (Only Track 1 — enter N/A for Track 2)",
+      "Demo & Pitch Video Link"
+    ],
+    "live_readonly_probes": {
+      "hackquest_en_http_status": 200,
+      "hackquest_zh_cn_http_status": 200,
+      "finney_mainnet_rpc": "https://entrypoint-finney.opentensor.ai:443",
+      "finney_system_chain": "Bittensor",
+      "finney_node_version": "4.0.0-dev-5e9fae3aadd",
+      "finney_spec_name": "node-subtensor",
+      "finney_spec_version": 602,
+      "finney_verified_block": 9811800,
+      "finney_dynamic_info_bytes": 62348,
+      "finney_decoded_subnets_count": 145,
+      "finney_scale_remaining_bytes": 0,
+      "testnet_rpc": "https://test.finney.opentensor.ai:443",
+      "testnet_verified_block": 8750152,
+      "testnet_spec_version": 602,
+      "testnet_dynamic_info_bytes": 150851
+    }
+  },
+  "candidates_screened": [
+    {
+      "name": "2026 Bittensor Global Hackathon (Track 2: Developer Tools & Infrastructure)",
+      "platform": "HackQuest",
+      "url": "https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon",
+      "prize_pool_usd": 17000,
+      "target_track_prize_usd": 3000,
+      "prize_slots": 27,
+      "target_track_slots": 7,
+      "submission_open_utc": "2026-11-26T16:00:00.000Z",
+      "submission_close_utc": "2027-01-19T15:59:00.000Z",
+      "participants": 870,
+      "submitted_projects": 263,
+      "online_only": true,
+      "china_eligible": true,
+      "zero_spend": true,
+      "immediately_submittable": true,
+      "verdict": "SELECTED_RANK_1",
+      "reason": "Open for immediate submission right now (closes 2027-01-19 23:59 UTC+8, judging ends 2027-01-23), verbatim global/China/solo/online eligibility, on-chain USDC payout, zero testnet deployment or paid API required for Track 2, and bit-exact live Finney & Testnet Subtensor specVersion 602 RPC/SCALE interoperability verified at $0.00 spend."
+    },
+    {
+      "name": "Arbitrum Open House São Paulo: Online Buildathon",
+      "platform": "HackQuest",
+      "url": "https://www.hackquest.io/hackathons/Arbitrum-Open-House-Sao-Paulo-Online-Buildathon",
+      "prize_pool_usd": 100000,
+      "currency": "USDG",
+      "submission_open_utc": "2027-02-08T03:01:00.000Z",
+      "submission_close_utc": "2027-03-01T02:59:00.000Z",
+      "participants": 443,
+      "submitted_projects": 1,
+      "online_only": false,
+      "china_eligible": "UNVERIFIED_VERCEL_CHALLENGE_ON_TC_PDF",
+      "zero_spend": false,
+      "immediately_submittable": false,
+      "verdict": "DEFERRED_NOT_OPEN_AND_TC_GATED",
+      "reason": "Submission window does not open until 2027-02-08 (43 days away); official Terms & Conditions PDF (openhouse.arbitrum.io/sao_paulo_version_open_house_buildathon_terms_and_conditions.pdf) is blocked by Vercel anti-bot challenge (HTTP 429 x-vercel-mitigated: challenge); mandates live onchain deployment on Arbitrum/Robinhood Chain; prizes are milestone-tied USDG grants and top 3 advance to in-person Founder House in São Paulo. Recommend revisiting in Feb 2027 after submissionOpen."
+    },
+    {
+      "name": "BNB Privacy Hackathon",
+      "platform": "HackQuest",
+      "url": "https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon",
+      "prize_pool_usd": 65000,
+      "submission_open_utc": "2026-12-15T12:00:00.000Z",
+      "submission_close_utc": "2027-01-15T23:59:00.000Z",
+      "participants": 1109,
+      "submitted_projects": 489,
+      "online_only": true,
+      "china_eligible": true,
+      "zero_spend": true,
+      "immediately_submittable": false,
+      "verdict": "EXCLUDED_ALREADY_SUBMITTED_VEILBNB",
+      "reason": "Our HackQuest account already submitted VeilBNB (Nym Track) in Sprint 06. HackQuest enforces one project per participant per hackathon and Sprint 07 explicitly forbids duplicating BNB Privacy when Bittensor is live and open."
+    },
+    {
+      "name": "BNB Bangkok / Ethereum Jakarta 2026 / Arbitrum Open House Singapore",
+      "platform": "HackQuest",
+      "url": "https://www.hackquest.io/hackathons",
+      "verdict": "EXCLUDED_CLOSED",
+      "reason": "All other listed HackQuest hackathons closed in Oct-Nov 2026."
+    }
+  ]
+}

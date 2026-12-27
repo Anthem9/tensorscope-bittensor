@@ -1,0 +1,35 @@
+{
+  "name": "tensorscope",
+  "version": "1.0.0",
+  "description": "Zero-dependency Bittensor Yuma Consensus v2 debugger, adversarial weight-matrix stress tester, dTAO AMM simulator, and live Subtensor SCALE state inspector.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./src/index.mjs",
+  "bin": {
+    "tensorscope": "./bin/tensorscope.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:docs": "node scripts/build_docs_bundle.mjs",
+    "inspect:offline": "node bin/tensorscope.mjs inspect --offline",
+    "inspect:finney": "node bin/tensorscope.mjs inspect --network finney --limit 10",
+    "audit:all": "node bin/tensorscope.mjs audit --preset all",
+    "verify": "node scripts/build_docs_bundle.mjs && node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "bittensor",
+    "subtensor",
+    "yuma-consensus",
+    "dtao",
+    "scale-codec",
+    "ss58",
+    "developer-tools",
+    "consensus-debugger",
+    "incentive-mechanism",
+    "hackquest"
+  ],
+  "dependencies": {}
+}

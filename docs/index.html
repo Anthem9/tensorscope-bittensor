@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TensorScope — Bittensor Yuma Consensus v2 Debugger &amp; Subtensor SCALE Inspector</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">τ</div>
+        <div>
+          <h1>TensorScope</h1>
+          <p>Zero-Dependency Bittensor Yuma Consensus v2 Debugger, Adversarial Auditor &amp; Live Subtensor SCALE Inspector</p>
+        </div>
+      </div>
+      <div class="telemetry">
+        <span class="pill ok" id="tel-source">Snapshot: <strong>Finney #9,811,816</strong></span>
+        <span class="pill" id="tel-spec">Spec: <strong>node-subtensor@602</strong></span>
+        <span class="pill" id="tel-scale">SCALE: <strong>145/145 (0 rem)</strong></span>
+        <button id="btn-live-finney" title="Read-only JSON-RPC call to entrypoint-finney.opentensor.ai">Refresh Live Finney</button>
+      </div>
+    </header>
+
+    <!-- 1-Click Judge Demo Scenarios -->
+    <section class="demo-bar">
+      <div class="demo-bar-title">1-Click Judge Demo Scenarios (Deterministic, Zero Backend, Zero External CDNs)</div>
+      <div class="demo-buttons">
+        <button class="demo-btn active" data-demo="naive_audit">1. Naive Subnet 5-Vector Audit (Score 32/100)</button>
+        <button class="demo-btn" data-demo="hardened_audit">2. Hardened SN44 Profile (Score 100/100)</button>
+        <button class="demo-btn" data-demo="copycat_lab">3. Weight-Copying vs Commit-Reveal + Liquid Alpha</button>
+        <button class="demo-btn" data-demo="cartel_phase">4. Colluding Cartel Phase Transition (κ=0.50)</button>
+        <button class="demo-btn" data-demo="judges_dtao">5. Live Finney dTAO Explorer (SN44 / SN80 / SN114)</button>
+        <button class="demo-btn" data-demo="linter_demo">6. Pre-Flight set_weights Linter &amp; Blake2b Commit</button>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="auditor">5-Vector Adversarial Auditor</button>
+      <button class="tab-btn" data-tab="attacks">Weight-Copying &amp; Cartel Lab</button>
+      <button class="tab-btn" data-tab="yuma">Yuma Consensus v2 Sandbox</button>
+      <button class="tab-btn" data-tab="explorer">Finney dTAO Explorer &amp; AMM</button>
+      <button class="tab-btn" data-tab="linter">set_weights Linter</button>
+    </nav>
+
+    <!-- TAB 1: 5-Vector Adversarial Auditor -->
+    <section id="tab-auditor" class="panel active">
+      <div class="card">
+        <h2>
+          <span>Subnet Hyperparameter Audit Controls</span>
+          <span id="audit-grade-badge" class="badge F">Grade F</span>
+        </h2>
+        <div class="controls">
+          <div class="field">
+            <label for="audit-preset">Audit Preset</label>
+            <select id="audit-preset">
+              <option value="naive_subnet">Naive Launch (Vulnerable)</option>
+              <option value="hardened_subnet">Hardened SN44 Autonomy Profile</option>
+              <option value="weak_kappa_cartel">Weak-Kappa (κ=0.35 Cartel Target)</option>
+              <option value="bitts_sn114_profile">SN114 bitts.io Live Pool Profile</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="audit-kappa">Kappa (κ Clipping): <span id="audit-kappa-val" class="mono">0.50</span></label>
+            <input id="audit-kappa" type="range" min="0.20" max="0.75" step="0.05" value="0.50" />
+          </div>
+          <div class="field">
+            <label for="audit-bma">Bonds EMA (α_old): <span id="audit-bma-val" class="mono">0.94</span></label>
+            <input id="audit-bma" type="range" min="0.50" max="0.98" step="0.02" value="0.94" />
+          </div>
+          <div class="field">
+            <label for="audit-cr">Commit-Reveal Weights</label>
+            <select id="audit-cr">
+              <option value="off">OFF (0-Lag Exposure)</option>
+              <option value="on">ON (2-Tempo Hidden Reveal)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="audit-la">Liquid Alpha</label>
+            <select id="audit-la">
+              <option value="off">OFF (Static EMA)</option>
+              <option value="on">ON (Consensus-Modulated)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="audit-taoin">dTAO Pool Depth (TAO)</label>
+            <input id="audit-taoin" type="number" min="100" step="500" value="2500" />
+          </div>
+        </div>
+
+        <div class="grid-4" id="audit-kpis"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Weight-Copying Mitigation Proof (Current vs Hardened)</h3>
+          <div class="chart-box" id="audit-copy-chart"></div>
+          <div class="legend">
+            <span><span class="legend-dot" style="background:#f87171"></span>Current Config Copycat Capture %</span>
+            <span><span class="legend-dot" style="background:#34d399"></span>Hardened (Commit-Reveal + Liquid Alpha) %</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Concrete Subtensor Hyperparameter Remediation</h3>
+          <div id="audit-recs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Weight-Copying & Cartel Lab -->
+    <section id="tab-attacks" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Weight-Copying Free-Rider Simulator</h2>
+          <p class="muted">Honest validators incur real compute/API scoring cost; a 15% copycat validator clones on-chain weights. Toggle Commit-Reveal + Liquid Alpha to measure dividend capture collapse.</p>
+          <div class="controls">
+            <div class="field">
+              <label for="sim-lag">Commit-Reveal Lag (Tempos): <span id="sim-lag-val" class="mono">2</span></label>
+              <input id="sim-lag" type="range" min="1" max="5" step="1" value="2" />
+            </div>
+            <div class="field">
+              <label for="sim-epochs">Epochs: <span id="sim-epochs-val" class="mono">20</span></label>
+              <input id="sim-epochs" type="range" min="10" max="40" step="5" value="20" />
+            </div>
+          </div>
+          <div class="chart-box" id="lab-copy-chart"></div>
+          <div id="lab-copy-summary" class="muted" style="margin-top:10px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Colluding Cartel Phase-Transition Explorer</h2>
+          <p class="muted">Sweeps a colluding validator-miner cartel from 5% to 60% stake. Consensus clipping at <span class="mono">κ</span> zeroes out cabal miner incentives until cartel stake crosses <span class="mono">κ</span>.</p>
+          <div class="controls">
+            <div class="field">
+              <label for="cartel-kappa">Subtensor Kappa (κ): <span id="cartel-kappa-val" class="mono">0.50</span></label>
+              <input id="cartel-kappa" type="range" min="0.25" max="0.65" step="0.05" value="0.50" />
+            </div>
+          </div>
+          <div class="chart-box" id="lab-cartel-chart"></div>
+          <div id="lab-cartel-summary" class="muted" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Yuma Consensus v2 Sandbox -->
+    <section id="tab-yuma" class="panel">
+      <div class="card">
+        <h2>Interactive Yuma Consensus v2 &amp; dTAO Emission Sandbox</h2>
+        <div class="controls">
+          <div class="field">
+            <label for="yuma-preset">Matrix Preset</label>
+            <select id="yuma-preset">
+              <option value="balanced_honest">Balanced Honest Consensus</option>
+              <option value="rogue_outlier_clipped">Rogue 30% Cabal Clipped by κ=0.50</option>
+              <option value="majority_capture_52pct">52% Cartel Breaches κ=0.50</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="yuma-kappa">Kappa (κ): <span id="yuma-kappa-val" class="mono">0.50</span></label>
+            <input id="yuma-kappa" type="range" min="0.25" max="0.75" step="0.05" value="0.50" />
+          </div>
+          <div class="field">
+            <label for="yuma-emission">Epoch Emission (Alpha)</label>
+            <input id="yuma-emission" type="number" min="1" step="10" value="100" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Editable Validator Stakes &amp; Weight Matrix (W_ij)</h3>
+            <div class="table-wrap" id="yuma-matrix-wrap"></div>
+          </div>
+          <div>
+            <h3>Yuma Consensus Outputs &amp; dTAO 18 / 41 / 41 Emission Split</h3>
+            <div id="yuma-results"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Finney dTAO Explorer & AMM -->
+    <section id="tab-explorer" class="panel">
+      <div class="banner-note" id="explorer-banner">
+        Loaded <strong>145 / 145</strong> real Bittensor Finney Mainnet dTAO subnets decoded bit-for-bit from <span class="mono">SubnetInfoRuntimeApi_get_all_dynamic_info</span> (node-subtensor specVersion 602, 0 remaining SCALE bytes).
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>
+            <span>Finney dTAO Subnets</span>
+            <button id="btn-filter-judges" class="demo-btn">Filter Judges (SN44 / SN80 / SN114)</button>
+          </h2>
+          <div class="controls">
+            <div class="field" style="flex:1">
+              <label for="exp-search">Search NetUID or Subnet Name</label>
+              <input id="exp-search" type="text" placeholder="e.g. 44, Apex, Targon, bitts, OpenRoboto..." />
+            </div>
+            <div class="field">
+              <label for="exp-sort">Sort By</label>
+              <select id="exp-sort">
+                <option value="tao_desc">TAO Pool Depth (High → Low)</option>
+                <option value="netuid_asc">NetUID (0 → 144)</option>
+                <option value="price_desc">Spot Price (High → Low)</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap" style="max-height:460px;overflow-y:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">UID</th>
+                  <th>Subnet</th>
+                  <th class="num">TAO Pool</th>
+                  <th class="num">Spot (τ)</th>
+                  <th class="num">Moving (τ)</th>
+                  <th class="num">Tempo</th>
+                </tr>
+              </thead>
+              <tbody id="exp-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 id="amm-title">Selected Subnet dTAO AMM Simulator</h2>
+          <div id="amm-meta" class="muted" style="margin-bottom:12px"></div>
+          <div class="controls">
+            <div class="field">
+              <label for="amm-dir">Action</label>
+              <select id="amm-dir">
+                <option value="stake">Stake TAO → Buy Alpha</option>
+                <option value="unstake">Unstake Alpha → Receive TAO</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="amm-amount">Amount</label>
+              <input id="amm-amount" type="number" min="1" step="50" value="500" />
+            </div>
+          </div>
+          <div id="amm-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Pre-Flight set_weights Linter -->
+    <section id="tab-linter" class="panel">
+      <div class="card">
+        <h2>Pre-Flight <span class="mono">set_weights</span> Extrinsic Linter &amp; Commit-Reveal Hasher</h2>
+        <p class="muted">Catches Subtensor pallet revert errors (duplicate UIDs, <span class="mono">SettingWeightsTooFew</span>, NaN/negative values, U16 dust rounding loss, <span class="mono">max_weight_limit</span> clipping) BEFORE broadcasting extrinsics.</p>
+        <div class="controls">
+          <div class="field" style="flex:1">
+            <label for="lint-uids">Miner UIDs (comma-separated)</label>
+            <input id="lint-uids" type="text" value="0, 1, 2, 3, 4" />
+          </div>
+          <div class="field" style="flex:1">
+            <label for="lint-weights">Proposed Weights (comma-separated)</label>
+            <input id="lint-weights" type="text" value="0.45, 0.30, 0.15, 0.09999, 0.000001" />
+          </div>
+          <div class="field">
+            <label for="lint-netuid">NetUID</label>
+            <input id="lint-netuid" type="number" min="0" max="255" value="114" />
+          </div>
+          <div class="field">
+            <label for="lint-min">minAllowedWeights</label>
+            <input id="lint-min" type="number" min="1" max="256" value="2" />
+          </div>
+          <div class="field">
+            <label for="lint-maxu16">maxWeightLimit (U16)</label>
+            <input id="lint-maxu16" type="number" min="1000" max="65535" value="26214" />
+          </div>
+        </div>
+        <div class="controls">
+          <button id="lint-preset-clean">Load Valid Payload</button>
+          <button id="lint-preset-warn">Load Dust &amp; Cap Warning</button>
+          <button id="lint-preset-fail">Load Subtensor Revert Error</button>
+        </div>
+        <div id="lint-output"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>TensorScope v1.0.0 — MIT Open Source | 2026 Bittensor Global Hackathon (Track 2: Developer Tools &amp; Infrastructure)</span>
+      <span class="mono">Zero Dependencies • Pure-JS Blake2b/SS58/SCALE • Yuma Consensus v2 • dTAO AMM</span>
+    </footer>
+  </div>
+
+  <script src="tensorscope-bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
